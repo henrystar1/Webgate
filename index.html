@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>WebGate – Dein Web-Desktop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">W</span><span>WebGate</span></div>
+      <button class="side-link active" id="homeButton">⌂ <span>Startseite</span></button>
+      <div class="side-label">DEINE SAMMLUNG</div>
+      <div id="favorites" class="favorites"></div>
+      <button class="add-favorite" id="addFavorite">＋ Favorit hinzufügen</button>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span>GitHub Pages</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        <div class="tab-strip" id="tabStrip"></div>
+        <button class="new-tab" id="newTab" title="Neuer Tab">＋</button>
+      </header>
+      <section class="toolbar">
+        <button class="tool-button" id="back" title="Zurück">←</button>
+        <button class="tool-button" id="forward" title="Vorwärts">→</button>
+        <button class="tool-button" id="reload" title="Neu laden">↻</button>
+        <form id="addressForm" class="address-form">
+          <span class="lock">⌕</span>
+          <input id="address" type="text" placeholder="Webadresse oder Suchbegriff eingeben …" autocomplete="off">
+          <button type="submit">Öffnen</button>
+        </form>
+        <button class="tool-button" id="bookmark" title="Als Favorit speichern">☆</button>
+      </section>
+      <section class="content">
+        <div class="welcome" id="welcome">
+          <div class="hero-icon">W</div>
+          <p class="eyebrow">DEIN WEB-DESKTOP</p>
+          <h1>Alles beginnt <span>hier.</span></h1>
+          <p class="subtitle">Öffne frei zugängliche Websites direkt in deiner Browser-Oberfläche.</p>
+          <form id="heroForm" class="hero-search">
+            <span>⌕</span><input id="heroAddress" placeholder="z. B. https://example.com" autocomplete="off">
+            <button type="submit">Los geht's <b>→</b></button>
+          </form>
+          <div class="quick-title">SCHNELLZUGRIFF</div>
+          <div class="quick-grid" id="quickGrid"></div>
+          <p class="hint">Einige Websites verbieten die Anzeige in fremden Frames. Öffne sie dann in einem neuen Tab.</p>
+        </div>
+        <div class="viewer hidden" id="viewer">
+          <div class="viewer-head">
+            <div><span class="live-dot"></span><span id="currentUrl">Website</span></div>
+            <button id="openExternal">In neuem Tab öffnen ↗</button>
+          </div>
+          <iframe id="siteFrame" title="Website" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="frame-note hidden" id="frameNote">
+            <div class="error-symbol">↗</div>
+            <h2>Wird die Website nicht angezeigt?</h2>
+            <p>Manche Websites verbieten das Einbetten aus Sicherheitsgründen. Das kann WebGate nicht aufheben.</p>
+            <button id="noteExternal">In neuem Tab öffnen</button>
+          </div>
+        </div>
+      </section>
+      <footer><span>WEBGATE · GITHUB PAGES EDITION</span><span>Ein eigener Platz im Web</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
